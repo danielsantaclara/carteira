@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carteira ARCA - Junho/26</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 20px;
+      width: 300px;
+    }
+    .card h2 {
+      margin-top: 0;
+      color: #0077b6;
+    }
+    .card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .card ul li {
+      margin: 8px 0;
+      padding: 6px;
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+    .total {
+      font-weight: bold;
+      color: #333;
+      margin-top: 10px;
+    }
+    canvas {
+      max-width: 400px;
+      margin: 20px auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>Carteira ARCA - Junho/26</h1>
+
+  <!-- Gráfico de Pizza -->
+  <canvas id="arcaChart"></canvas>
+
+  <div class="container">
+    <div class="card">
+      <h2>Ações e Negócios</h2>
+      <ul>
+        <li>Daytrade Clear: R$1.000</li>
+        <li>Daytrade Rico: R$2.000</li>
+        <li>Selection Ações FIC FIA: R$1.587,16</li>
+        <li>BBAS3: R$900,99</li>
+        <li>SOJA3: R$397,15</li>
+        <li>KLBN4: R$625,86</li>
+        <li>B3SA3: R$462,30</li>
+      </ul>
+      <div class="total">Total: ~R$6.973</div>
+    </div>
+
+    <div class="card">
+      <h2>Real Estate</h2>
+      <ul>
+        <li>BTHF11: R$3.282,32</li>
+        <li>KNRI11: R$2.035,80</li>
+        <li>HGLG11: R$1.224,56</li>
+        <li>XPML11: R$1.058,10</li>
+        <li>KNCR11: R$1.279,08</li>
+      </ul>
+      <div class="total">Total: ~R$8.880</div>
+    </div>
+
+    <div class="card">
+      <h2>Caixa e Reserva</h2>
+      <ul>
+        <li>Tesouro IPCA+ 2035: R$1.056,06</li>
+        <li>CDB Liquidez Diária: R$6.016,52</li>
+        <li>Fundo RF Light: R$2.229,58</li>
+        <li>Fundo Trend Investback: R$884,13</li>
+        <li>Nubank (c.c): R$23.511,28</li>
+        <li>CDB Banco C6: R$1.225,31</li>
+        <li>Tesouro NTN-B1: R$1.478,76</li>
+        <li>Trend DI Simples: R$10.611,47</li>
+        <li>Tesouro Educa+ 2027: R$3.142,42</li>
+        <li>Conta Investimento: R$368,74</li>
+      </ul>
+      <div class="total">Total: ~R$50.532</div>
+    </div>
+
+    <div class="card">
+      <h2>Ativos Internacionais</h2>
+      <ul>
+        <li>Sem alocação em Junho/26</li>
+      </ul>
+      <div class="total">Total: R$0</div>
+    </div>
+  </div>
+
+  <!-- Script do Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('arcaChart').getContext('2d');
+    const arcaChart = new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: ['Ações e Negócios', 'Real Estate', 'Caixa e Reserva', 'Internacionais'],
+        datasets: [{
+          data: [6973, 8880, 50532, 0],
+          backgroundColor: ['#0077b6', '#0096c7', '#00b4d8', '#90e0ef']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Distribuição da Carteira ARCA - Junho/26'
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
